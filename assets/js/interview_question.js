@@ -25,6 +25,22 @@
     var tocLinks = [];
     var headings = [];
 
+    /* KaTeX renders each formula three times over: a hidden MathML copy, an
+     * <annotation> holding the original LaTeX, and the visual HTML. Reading
+     * heading.textContent concatenates all of them, so "$2\\times2$" comes out
+     * of the sidebar as "2x22\\times22x2". Drop the MathML subtree (which
+     * carries the annotation with it) and keep only what is on screen. */
+    function headingText(h) {
+        var mathml = h.querySelectorAll ? h.querySelectorAll('.katex-mathml') : [];
+        if (!mathml.length) return h.textContent.replace(/\s+/g, ' ').trim();
+        var clone = h.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('.katex-mathml'), function (n) {
+            if (n.parentNode) n.parentNode.removeChild(n);
+        });
+        var text = clone.textContent.replace(/\s+/g, ' ').trim();
+        return text || h.textContent.replace(/\s+/g, ' ').trim();
+    }
+
     function buildToc() {
         if (!tocList || !toc) return;
         headings = visibleHeadings();
@@ -46,7 +62,7 @@
             var li = document.createElement('li');
             var a = document.createElement('a');
             a.href = '#' + heading.id;
-            a.textContent = heading.textContent;
+            a.textContent = headingText(heading);
             a.className = 'toc-' + heading.tagName.toLowerCase();
             a.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -126,4 +142,12 @@
 
     sync(false);
     openForHash();
+
+    /* This script runs before DOMContentLoaded, and so before KaTeX has
+     * rewritten the headings — the first table of contents is built from the
+     * raw "$...$" source. The layout registers its renderMathInElement
+     * listener earlier in the document than this file, so ours fires after it;
+     * rebuild then, and again on load as a backstop for late web fonts. */
+    document.addEventListener('DOMContentLoaded', function () { buildToc(); });
+    window.addEventListener('load', function () { buildToc(); });
 })();

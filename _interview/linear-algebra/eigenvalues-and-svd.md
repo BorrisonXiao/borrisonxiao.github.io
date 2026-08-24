@@ -97,7 +97,7 @@ $$
 \lambda_1\lambda_2 = \det A .
 $$
 
-### Worked example: a symmetric $2\times2$
+### Worked example: a symmetric 2×2
 
 Take $A = \begin{bmatrix}2 & 1\\\\ 1 & 2\end{bmatrix}$.
 

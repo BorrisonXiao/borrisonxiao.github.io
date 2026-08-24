@@ -210,9 +210,12 @@ Two gotchas:
 
 - A `|` inside math inside a **table** is read as a cell separator. Use
   `\lvert … \rvert` instead of `|…|` in tables.
-- Keep big math out of **headings**. The table of contents is built from the
-  heading's text, so a `\begin{bmatrix}` in an `###` shows up there as raw
-  LaTeX. Short inline math like `$e^{j\theta}$` is fine; a matrix is not.
+- Math in **headings** is fine — `assets/js/interview_question.js` strips
+  KaTeX's hidden MathML copy before reading the text, so the sidebar shows the
+  rendered form (`$z = 1 + j$` becomes `z=1+j`). Prefer plain text anyway when
+  the math adds nothing (`a symmetric 2×2` beats `a symmetric $2\times2$`), and
+  keep anything large — a `\begin{bmatrix}`, a long integral — out of the
+  heading, since the sidebar entry is a single narrow line.
 - **Row breaks inside `$inline$` math must be written `\\\\`, not `\\`.**
   Kramdown does not know that `$…$` is math, so it applies its ordinary
   span-level escape rule and collapses `\\` to a single backslash. KaTeX then
