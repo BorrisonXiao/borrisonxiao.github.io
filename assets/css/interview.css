@@ -392,6 +392,21 @@
     opacity: 0.6;
 }
 
+.q-crosslist {
+    margin-left: 0.6rem;
+    padding-left: 0.6rem;
+    border-left: 1px solid var(--prep-line);
+    font-size: 0.75rem;
+    color: #adb5bd;
+}
+
+.q-crosslist a {
+    color: #adb5bd;
+    text-decoration: none;
+}
+
+.q-crosslist a:hover { color: var(--prep-accent); }
+
 .q-title {
     font-size: 2rem;
     font-weight: 700;

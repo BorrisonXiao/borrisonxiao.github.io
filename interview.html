@@ -63,7 +63,14 @@ scripts:
             </a>
         </li>
         {% for topic in topics %}
-        {% assign qs = all_questions | where: "topic", topic.slug %}
+        {% comment %}
+          A question lives in one primary topic and may be cross-listed into
+          others via `also_in`. where_exp takes a single condition only, so the
+          two memberships are looked up separately and joined.
+        {% endcomment %}
+        {% assign qs_primary = all_questions | where: "topic", topic.slug %}
+        {% assign qs_extra = all_questions | where_exp: "item", "item.also_in contains topic.slug" %}
+        {% assign qs = qs_primary | concat: qs_extra | uniq %}
         <li class="nav-item">
             <a class="nav-link"
                id="prep-tab-{{ topic.slug }}"
@@ -114,7 +121,9 @@ scripts:
     </div>
 
     {% for topic in topics %}
-    {% assign qs = all_questions | where: "topic", topic.slug | sort: 'date' | reverse %}
+    {% assign qs_primary = all_questions | where: "topic", topic.slug %}
+    {% assign qs_extra = all_questions | where_exp: "item", "item.also_in contains topic.slug" %}
+    {% assign qs = qs_primary | concat: qs_extra | uniq | sort: 'date' | reverse %}
     <div class="tab-pane fade"
          id="prep-pane-{{ topic.slug }}"
          role="tabpanel"

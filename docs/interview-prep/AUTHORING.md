@@ -85,6 +85,25 @@ references:                   # renders the "Where this lives in the texts" pane
 `concepts` and `references` are not decoration: linking each answer back to the
 concept it rests on is the point of the page. Fill them in.
 
+### Listing a question in more than one tab
+
+`topic:` is the question's **primary** tab: it decides the directory, the
+breadcrumb, and the prev/next chain. To cross-list it into further tabs, add
+`also_in:` with a list of slugs:
+
+```yaml
+topic: linear-algebra
+also_in: [calculus]
+```
+
+It then appears in both tabs and in both tab counts, once each, and once in
+"All". The breadcrumb shows the primary tab and an "also in" note. Do not
+repeat the primary slug inside `also_in`.
+
+Liquid's `where_exp` takes a single condition — it cannot parse `a or b` — so
+`interview.html` looks the two memberships up separately and joins them with
+`concat | uniq`. Keep that shape if you touch it.
+
 ### Two ordering fields, and why both exist
 
 - **`date` orders the listings.** Every list on `/interview-prep/` is newest

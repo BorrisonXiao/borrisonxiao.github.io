@@ -43,6 +43,14 @@
                     <a href="{{ '/interview-prep/' | relative_url }}#{{ page.topic }}">
                         {% if topic %}<i class="{{ topic.icon }}"></i> {{ topic.name }}{% else %}{{ page.topic }}{% endif %}
                     </a>
+                    {% if page.also_in %}
+                    <span class="q-crosslist">also in
+                        {% for slug in page.also_in %}
+                        {% assign t2 = site.data.interview_topics | where: "slug", slug | first %}
+                        <a href="{{ '/interview-prep/' | relative_url }}#{{ slug }}">{{ t2.name | default: slug }}</a>{% unless forloop.last %}, {% endunless %}
+                        {% endfor %}
+                    </span>
+                    {% endif %}
                 </nav>
 
                 <article class="bg-white rounded-xl p-4 mb-4" style="border: 1px solid #f0f0f0;">
